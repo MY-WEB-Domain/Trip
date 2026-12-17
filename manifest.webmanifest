@@ -1,0 +1,20 @@
+{
+  "id": "./",
+  "name": "TripMate - Trip Planner",
+  "short_name": "TripMate",
+  "description": "Plan trips, track budgets, expenses, members, stays and itinerary.",
+  "start_url": "./TripMate-Tracker.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f3f5f1",
+  "theme_color": "#102b28",
+  "icons": [
+    {
+      "src": "./icon/trip.png",
+      "sizes": "any",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
