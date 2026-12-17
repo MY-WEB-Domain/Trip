@@ -1,5 +1,5 @@
 const CACHE_NAME = "tripmate-shell-v1";
-const APP_SHELL = ["./TripMate-Tracker.html", "./manifest.webmanifest", "./icon/trip.png"];
+const APP_SHELL = ["./index.html", "./manifest.webmanifest", "./icon/trip.png"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL.filter(Boolean))).catch(() => {}));
   self.skipWaiting();
@@ -19,5 +19,5 @@ self.addEventListener("fetch", event => {
       caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
     }
     return response;
-  }).catch(() => caches.match(request).then(cached => cached || caches.match("./TripMate-Tracker.html"))));
+  }).catch(() => caches.match(request).then(cached => cached || caches.match("./index.html"))));
 });
