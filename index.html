@@ -2,8 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f3f5f1">
-<meta name="theme-color" content="#111a18" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#102b28">
 <meta name="description" content="TripMate trip budget, expenses, members and itinerary tracker.">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -15,58 +14,6 @@
 <title>TripMate · Trip Planner</title>
 <style>
 :root{--bg:#f3f5f1;--card:#fff;--ink:#1d2926;--muted:#687772;--line:#e1e8e3;--green:#087d68;--pale:#e5f3ee;--red:#c34242;--amber:#b7791f;--shadow:0 5px 20px #173c3010}
-
-/* Automatically follow device Light/Dark theme */
-@media (prefers-color-scheme: dark) {
-  :root {
-    color-scheme: dark;
-    --bg: #111a18;
-    --card: #1b2723;
-    --ink: #e7efeb;
-    --muted: #a1b2aa;
-    --line: #34443d;
-    --green: #42b99a;
-    --pale: #203d34;
-    --red: #ff7777;
-    --amber: #e6b65c;
-    --shadow: 0 5px 20px #00000040;
-  }
-
-  input, select, textarea, button {
-    background: #202d28;
-    color: var(--ink);
-    border-color: var(--line);
-  }
-
-  button.primary {
-    background: var(--green);
-    border-color: var(--green);
-    color: #10231d;
-  }
-
-  button.soft {
-    background: var(--pale);
-    border-color: var(--pale);
-    color: var(--green);
-  }
-
-  button.danger {
-    background: #382323;
-    border-color: #593535;
-    color: var(--red);
-  }
-
-  .progress {
-    background: #34443d;
-  }
-
-  .notice {
-    background: #382f1d;
-    border-color: #66512b;
-    color: #f0d18e;
-  }
-}
-
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}main{max-width:1180px;margin:auto;padding:22px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}.brand{display:flex;gap:11px;align-items:center}.logo{width:43px;height:43px;border-radius:14px;background:#102f2a;color:white;display:grid;place-items:center;font-size:23px}h1{font-size:22px;margin:0}.muted,small{color:var(--muted)}.status{font-size:12px;margin-top:3px}.card{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:17px;box-shadow:var(--shadow);margin-bottom:14px;min-width:0}.hero{background:linear-gradient(125deg,#103a32,#087d68);color:white;border:0}.hero .muted,.hero small{color:#d0e7df}.heroGrid{display:grid;grid-template-columns:1.3fr repeat(3,1fr);gap:12px}.heroNum{font-size:27px;font-weight:750;margin-top:3px}.metric{background:#ffffff18;border:1px solid #ffffff20;border-radius:13px;padding:12px;min-width:0}.metric b{display:block;font-size:18px}.metric small{font-size:11px}.sectionHead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}h2{font-size:16px;margin:0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted);min-width:0}input,select,textarea,button{font:inherit;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:9px 10px;background:#fff;min-width:0;width:100%}textarea{min-height:68px;resize:vertical}button{cursor:pointer;width:auto}button.primary{background:var(--green);border-color:var(--green);color:#fff;font-weight:650}button.soft{background:var(--pale);border-color:var(--pale);color:var(--green)}button.danger{color:var(--red);background:#fff7f7;border-color:#f2dddd}button.small{padding:6px 9px;font-size:12px}.actions{display:flex;gap:7px;flex-wrap:wrap}.full{grid-column:1/-1}.tabs{display:flex;gap:6px;overflow:auto;padding:2px 0 12px}.tabs button{border-radius:99px;padding:8px 14px;white-space:nowrap;background:transparent}.tabs button.active{background:var(--pale);color:var(--green);border-color:transparent;font-weight:700}.row{display:flex;justify-content:space-between;align-items:center;gap:8px}.list{display:grid;gap:8px}.item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px;border:1px solid var(--line);border-radius:12px}.itemMain{min-width:0;flex:1}.itemMain b{display:block}.itemMain small{display:block;white-space:normal;overflow-wrap:anywhere}.amount{font-weight:750;white-space:nowrap}.pill{display:inline-block;padding:3px 8px;border-radius:99px;background:var(--pale);color:var(--green);font-size:11px;font-weight:650}.progress{height:9px;background:#e8eeea;border-radius:99px;overflow:hidden;margin-top:8px}.progress span{display:block;height:100%;background:var(--green);border-radius:99px}.tableWrap{overflow:auto}table{border-collapse:collapse;width:100%;font-size:13px}td,th{text-align:left;padding:9px 7px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-weight:650;white-space:nowrap}.empty{padding:22px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px}.hidden{display:none!important}.tripPick{max-width:320px}.notice{padding:10px 12px;background:#fff8e9;border:1px solid #f2e3bd;color:#805b19;border-radius:11px;font-size:12px}.modal{position:fixed;inset:0;background:#10201d88;z-index:10;display:none;align-items:center;justify-content:center;padding:16px}.modalBox{background:var(--card);border-radius:18px;padding:18px;width:min(500px,100%);max-height:90vh;overflow:auto}.modalBox h2{margin-bottom:14px}.right{text-align:right}.memberChips{display:flex;flex-wrap:wrap;gap:7px}.member{padding:7px 10px;background:var(--bg);border-radius:10px;display:flex;align-items:center;gap:7px}.member button{padding:1px 5px;width:auto;border:0;background:transparent;color:var(--red)}#setup{display:flex}.footer{font-size:11px;color:var(--muted);text-align:center;padding:10px}
 @media(min-width:900px){.layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(330px,.75fr);gap:14px;align-items:start}.layout .card{margin-bottom:0}.span2{grid-column:1/-1}}
 @media(max-width:650px){main{padding:13px}.heroGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.heroGrid>.metric:first-child{grid-column:1/-1}.grid{grid-template-columns:1fr}.full{grid-column:auto}.top{align-items:flex-start}h1{font-size:19px}.tripPick{max-width:100%;width:100%}.sectionHead .actions{width:100%}.sectionHead .actions button{flex:1}}
