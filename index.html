@@ -95,115 +95,35 @@
   }
   .modalBox { color: var(--ink); }
 }
-/* Center pie chart on mobile only */
-@media(max-width:650px){
-  .pieWrap{
-    flex-direction:column;
-    align-items:center;
-    justify-content:center;
-    gap:14px;
+
+/* Center pie chart on mobile screens */
+@media (max-width: 650px) {
+  .pieWrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 14px;
   }
 
-  .pieChart{
-    margin:0 auto;
+  .pieChart {
+    display: block;
+    width: 180px;
+    height: 180px;
+    margin: 0 auto;
   }
 
-  .pieLegend{
-    width:100%;
+  .pieLegend {
+    width: 100%;
+    min-width: 0;
+    text-align: left;
+  }
+
+  .pieLegendRow {
+    width: 100%;
   }
 }
-/* Member details table */
-#memberList{
-  display:block;
-  width:100%;
-  overflow-x:auto;
-}
-
-.memberTable{
-  width:100%;
-  border-collapse:collapse;
-  font-size:13px;
-}
-
-.memberTable th{
-  background:var(--bg);
-  color:var(--muted);
-  font-weight:700;
-  padding:12px 9px;
-  text-align:left;
-  white-space:nowrap;
-}
-
-.memberTable td{
-  padding:12px 9px;
-  border-bottom:1px solid var(--line);
-  vertical-align:middle;
-}
-
-.memberTable tr:last-child td{
-  border-bottom:0;
-}
-
-.memberTable .memberName{
-  font-weight:650;
-  color:var(--ink);
-}
-
-.memberTable .memberContact{
-  color:var(--muted);
-  overflow-wrap:anywhere;
-}
-
-.memberTable .memberAction{
-  text-align:right;
-  white-space:nowrap;
-}
-
-.memberTable button{
-  padding:5px 9px;
-}
-
-/* Contribution & Share responsive table */
-#settlement{
-  width:100%;
-  overflow-x:auto;
-}
-
-#settlement .memberSummary{
-  width:100%;
-  border-collapse:collapse;
-  font-size:13px;
-}
-
-#settlement .memberSummary th{
-  background:var(--bg);
-  color:var(--muted);
-  padding:12px 9px;
-  text-align:left;
-  white-space:nowrap;
-}
-
-#settlement .memberSummary td{
-  padding:12px 9px;
-  border-bottom:1px solid var(--line);
-  vertical-align:middle;
-  white-space:nowrap;
-}
-
-#settlement .memberSummary tr:last-child td{
-  border-bottom:0;
-}
-
-#settlement .memberPick{
-  font-weight:700;
-  font-size:13px;
-}
-
-#settlement .memberCount{
-  font-size:10px;
-  margin-top:3px;
-}
-
 </style></head>
 <body><main>
 <header class="top"><div class="brand"><div class="logo">✈</div><div><h1>TripMate</h1><div class="status muted" id="sync">Connect your trip sheet to begin</div></div></div><div class="actions"><button class="soft small" id="installApp" type="button">＋ Install app</button><button class="soft small" id="settingsBtn">⚙ Connect Sheet</button></div></header>
@@ -211,7 +131,20 @@
 <nav class="tabs" id="tabs"><button class="active" data-tab="overview">Overview</button><button data-tab="expenses">Expenses</button><button data-tab="members">Members</button><button data-tab="stay">Stay & Plan</button><button data-tab="trip">Trip Settings</button></nav>
 <section id="view-overview"><div class="layout"><div class="card"><div class="sectionHead"><h2>Recent expenses</h2><button class="primary small" id="quickExpense">+ Add spend</button></div><div id="recent" class="list"><div class="empty">Create a trip and add expenses.</div></div></div><div class="card"><div class="sectionHead"><h2>Shared expense breakdown</h2><span class="pill">Category-wise</span></div><div class="pieWrap"><svg id="categoryPie" class="pieChart" viewBox="0 0 180 180" role="group" aria-label="Interactive shared expense category pie chart"></svg><div id="categories" class="pieLegend"><div class="empty">No shared expenses recorded.</div></div></div><div id="categoryEntries" class="categoryEntries"></div></div><div class="card span2"><div class="sectionHead"><h2>Member contribution & share</h2><small class="muted">Equal split estimate</small></div><div class="tableWrap" id="settlement"></div></div></div></section>
 <section id="view-expenses" class="hidden"><div class="card"><div class="sectionHead"><h2>Trip expenses</h2><button class="primary" id="addExpense">+ Add expense</button></div><div class="grid" style="margin-bottom:12px"><label>Filter date<input type="month" id="expenseMonth"></label><label>Search<input id="expenseSearch" placeholder="Petrol, hotel, restaurant…"></label></div><div id="expenseFilterBanner"></div><div id="expenseList" class="list"></div></div></section>
-<section id="view-members" class="hidden"><div class="card"><div class="sectionHead"><h2>Trip members</h2></div><form id="memberForm" class="grid"><label>Member name<input id="memberName" maxlength="80" required placeholder="Enter name"></label><label>Contact (optional)<input id="memberContact" maxlength="60" placeholder="Phone / email"></label><button class="primary full">Add member</button></form><div style="height:14px"></div><div id="memberList" class="memberChips"></div><p class="status muted">Removing a member does not delete their previous expense records. Expenses paid by a removed member remain visible in the history.</p></div></section>
+<section id="view-members" class="hidden"><div class="card"><div class="sectionHead"><h2>Trip members</h2></div><form id="memberForm" class="grid"><label>Member name<input id="memberName" maxlength="80" required placeholder="Enter name"></label><label>Contact (optional)<input id="memberContact" maxlength="60" placeholder="Phone / email"></label><button class="primary full">Add member</button></form><div style="height:14px"></div>
+<div class="tableWrap">
+  <table>
+    <thead>
+      <tr>
+        <th>S.No</th>
+        <th>Member Name</th>
+        <th>Contact</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody id="memberList"></tbody>
+  </table>
+</div><div id="memberList" class="memberChips"></div><p class="status muted">Removing a member does not delete their previous expense records. Expenses paid by a removed member remain visible in the history.</p></div></section>
 <section id="view-stay" class="hidden"><div class="layout"><div class="card"><div class="sectionHead"><h2>Stay / hotel details</h2><button class="primary small" id="addStay">+ Add stay</button></div><div id="stayList" class="list"></div></div><div class="card"><div class="sectionHead"><h2>Trip itinerary & places</h2></div><form id="planForm" class="grid"><label>Plan date<input type="date" id="planDate"></label><label>Place / stop<input id="planPlace" placeholder="Destination or activity" required></label><label class="full">Notes<textarea id="planNote" placeholder="Visit plan, address, booking reference…"></textarea></label><button class="primary full">Add to itinerary</button></form><div style="height:12px"></div><div id="planList" class="list"></div></div></div></section>
 <section id="view-trip" class="hidden"><div class="layout"><div class="card"><div class="sectionHead"><h2>Trip details & budget</h2></div><form id="tripForm" class="grid"><label>Trip name<input id="tripName" required maxlength="100" placeholder="e.g. Ooty Weekend"></label><label>Total budget (₹)<input type="number" id="tripBudget" min="0" step=".01" required placeholder="50000"></label><label>Start date<input type="date" id="tripStart"></label><label>End date<input type="date" id="tripEnd"></label><label class="full">Route / destination<input id="tripRoute" maxlength="250" placeholder="Coimbatore → Ooty → Coimbatore"></label><label class="full">Trip notes<textarea id="tripNote" placeholder="Bookings, reminders, emergency details…"></textarea></label><button class="primary full">Save trip details</button></form></div><div class="card"><div class="sectionHead"><h2>Trip management</h2></div><p class="muted status">Create multiple trips and switch between them. Deleting a trip permanently removes its linked members, expenses, stays and itinerary rows.</p><button class="soft" id="newTrip">＋ Create another trip</button><div style="height:12px"></div><button class="danger" id="deleteTrip">Delete selected trip</button></div></div></section>
 <div class="footer">TripMate · Your trip data is stored in your Google Sheet.</div></main>
@@ -228,7 +161,7 @@
 <iframe name="postFrame" hidden></iframe>
 <script>
 "use strict";
-const $=id=>document.getElementById(id), today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}, money=n=>"₹"+Number(n||0).toLocaleString("en-IN",{maximumFractionDigits:2}), esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id), today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}, money=n=>"₹"+Number(n||0).toLocaleString("en-IN",{maximumFractionDigits:2}), esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;", "'":"&#39;"}[c])), dateOnly=v=>{const raw=String(v??"");const match=raw.match(/^(\d{4}-\d{2}-\d{2})/);return match?match[1]:raw};
 const KEYS={url:"tripmate_url",key:"tripmate_key",password:"tripmate_password"};
 let data={trips:[],members:[],expenses:[],stays:[],plans:[]},activeTrip="",editingExpense="",memberExpenseFilter="",categoryExpenseFilter="";
 function cfg(){return Object.fromEntries(Object.entries(KEYS).map(([k,v])=>[k,localStorage.getItem(v)||""]))}
@@ -240,7 +173,7 @@ function post(action,payload){const c=cfg(),url=endpoint(),form=document.createE
 async function refresh(){try{status("Syncing…");data=await readCloud();data.trips=data.trips||[];data.members=data.members||[];data.expenses=data.expenses||[];data.stays=data.stays||[];data.plans=data.plans||[];if(!data.trips.some(t=>t.id===activeTrip))activeTrip=data.trips[0]?.id||"";render();status("☁ Synced · "+new Date().toLocaleTimeString())}catch(e){status("Connection issue · "+e.message)}}
 async function save(action,payload,check){try{status("Saving…");post(action,payload);for(let i=0;i<9;i++){await new Promise(r=>setTimeout(r,i?1000:1400));try{const fresh=await readCloud();if(check(fresh)){data=fresh;activeTrip=activeTrip||data.trips?.[0]?.id||"";render();status("☁ Saved & synced · "+new Date().toLocaleTimeString());return true}}catch(_){}}status("Save not confirmed. Refresh before retrying.");return false}catch(e){status("Save failed · "+e.message);return false}}
 const id=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,9), trip=()=>data.trips.find(t=>t.id===activeTrip), members=()=>data.members.filter(m=>m.tripId===activeTrip), expenses=()=>data.expenses.filter(e=>e.tripId===activeTrip), stays=()=>data.stays.filter(s=>s.tripId===activeTrip), plans=()=>data.plans.filter(p=>p.tripId===activeTrip), total=a=>a.reduce((s,x)=>s+Number(x.amount||0),0);
-function render(){const t=trip();$("tripSelect").innerHTML=data.trips.length?data.trips.map(x=>`<option value="${esc(x.id)}" ${x.id===activeTrip?"selected":""}>${esc(x.name)}</option>`).join(""):'<option value="">No trips yet</option>';const ex=expenses(),ms=members(),shared=ex.filter(e=>e.type!=="Personal"),personal=ex.filter(e=>e.type==="Personal"),spent=total(shared),personalTotal=total(personal),budget=Number(t?.budget||0),share=ms.length?spent/ms.length:0;$("tripTitle").textContent=t?.name||"Create your first trip";$("tripDates").textContent=t?[t.route,t.start&&t.end?`${t.start} to ${t.end}`:t.start||t.end].filter(Boolean).join(" · "):"Add trip dates and budget to get started";$("budget").textContent=money(budget);$("budgetHint").textContent=budget?`${budget?Math.round(spent/budget*100):0}% of budget used`:"Set a total trip budget";$("spent").textContent=money(spent);$("spendCount").textContent=shared.length+" shared expenses";$("personalSpent").textContent=money(personalTotal);$("personalSpendCount").textContent=personal.length+" personal expenses";$("remaining").textContent=money(budget-spent);$("budgetPercent").textContent=(budget?Math.round(spent/budget*100):0)+"% used";$("perHead").textContent=money(share);$("memberCount").textContent=ms.length+" members";$("progress").style.width=Math.min(100,budget?spent/budget*100:0)+"%";$("tripName").value=t?.name||"";$("tripBudget").value=t?.budget??"";$("tripStart").value=t?.start||"";$("tripEnd").value=t?.end||"";$("tripRoute").value=t?.route||"";$("tripNote").value=t?.note||"";
+function render(){const t=trip();$("tripSelect").innerHTML=data.trips.length?data.trips.map(x=>`<option value="${esc(x.id)}" ${x.id===activeTrip?"selected":""}>${esc(x.name)}</option>`).join(""):'<option value="">No trips yet</option>';const ex=expenses(),ms=members(),shared=ex.filter(e=>e.type!=="Personal"),personal=ex.filter(e=>e.type==="Personal"),spent=total(shared),personalTotal=total(personal),budget=Number(t?.budget||0),share=ms.length?spent/ms.length:0;$("tripTitle").textContent=t?.name||"Create your first trip";$("tripDates").textContent=t?[t.route,t.start&&t.end?`${dateOnly(t.start)} to ${dateOnly(t.end)}`:dateOnly(t.start||t.end)].filter(Boolean).join(" · "):"Add trip dates and budget to get started";$("budget").textContent=money(budget);$("budgetHint").textContent=budget?`${budget?Math.round(spent/budget*100):0}% of budget used`:"Set a total trip budget";$("spent").textContent=money(spent);$("spendCount").textContent=shared.length+" shared expenses";$("personalSpent").textContent=money(personalTotal);$("personalSpendCount").textContent=personal.length+" personal expenses";$("remaining").textContent=money(budget-spent);$("budgetPercent").textContent=(budget?Math.round(spent/budget*100):0)+"% used";$("perHead").textContent=money(share);$("memberCount").textContent=ms.length+" members";$("progress").style.width=Math.min(100,budget?spent/budget*100:0)+"%";$("tripName").value=t?.name||"";$("tripBudget").value=t?.budget??"";$("tripStart").value=t?.start||"";$("tripEnd").value=t?.end||"";$("tripRoute").value=t?.route||"";$("tripNote").value=t?.note||"";
 const recent=[...ex].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,6);$("recent").innerHTML=recent.length?recent.map(e=>expenseHTML(e,false)).join(""):'<div class="empty">No expenses recorded yet.</div>';
 const cats={};shared.forEach(e=>cats[e.category]=(cats[e.category]||0)+Number(e.amount));const palette=["#0b8f78","#e3a33b","#568bd4","#a879c8","#d76c65","#67a96b","#5babb7","#9b9b68","#d17ca5"];const parts=Object.entries(cats).sort((a,b)=>b[1]-a[1]);
 function polarPoint(r,a){const rad=(a-90)*Math.PI/180;return [90+r*Math.cos(rad),90+r*Math.sin(rad)]}
@@ -251,34 +184,29 @@ const chosenCategory=categoryExpenseFilter;const categoryRows=chosenCategory?sha
 $("settlement").innerHTML=ms.length?`<table class="memberSummary"><thead><tr><th>Member</th><th>Shared paid</th><th>Personal</th><th>Net</th></tr></thead><tbody>${ms.map(m=>{const own=ex.filter(e=>e.paidById===m.id),paid=total(own.filter(e=>e.type!=="Personal")),personalPaid=total(own.filter(e=>e.type==="Personal")),net=paid-share;return `<tr><td><button type="button" class="memberPick" data-member-filter="${esc(m.id)}" title="View all ${esc(m.name)} entries">${esc(m.name)}</button><small class="memberCount">${own.length} entries</small></td><td>${money(paid)}</td><td>${money(personalPaid)}</td><td style="color:${net>=0?"#087d68":"#c34242"};font-weight:700">${net>=0?"+":"−"}${money(Math.abs(net))}</td></tr>`}).join("")}</tbody></table><p class="status muted">Select a member name to view their individual entries. Net is based on shared expenses only.</p>`:'<div class="empty">Add members to calculate member details.</div>';
 
 const month=$("expenseMonth").value,q=$("expenseSearch").value.toLowerCase();const selectedMember=ms.find(m=>m.id===memberExpenseFilter);const filtered=[...ex].filter(e=>(!month||e.date.startsWith(month))&&(!memberExpenseFilter||e.paidById===memberExpenseFilter)&&(!categoryExpenseFilter||e.category===categoryExpenseFilter)&&(!q||[e.category,e.place,e.note,e.paidBy].join(" ").toLowerCase().includes(q))).sort((a,b)=>b.date.localeCompare(a.date));const activeFilters=[selectedMember?`paid by <b>${esc(selectedMember.name)}</b>`:"",categoryExpenseFilter?`category <b>${esc(categoryExpenseFilter)}</b>`:""].filter(Boolean);$("expenseFilterBanner").innerHTML=activeFilters.length?`<div class="filterBanner"><span>Showing ${activeFilters.join(" · ")} entries</span><button type="button" id="clearExpenseFilters">Show all entries</button></div>`:"";$("expenseList").innerHTML=filtered.map(e=>expenseHTML(e,true)).join("")||'<div class="empty">No matching expenses.</div>';
-$("memberList").innerHTML=ms.length?`
-<div class="tableWrap">
-<table class="memberTable">
-<thead>
-<tr>
-<th>Member Name</th>
-<th>Contact</th>
-<th class="right">Action</th>
-</tr>
-</thead>
-<tbody>
-${ms.map(m=>`
-<tr>
-<td class="memberName">${esc(m.name)}</td>
-<td class="memberContact">${esc(m.contact||"—")}</td>
-<td class="memberAction">
-<button class="danger small"
-data-remove-member="${esc(m.id)}"
-title="Remove member">Remove</button>
-</td>
-</tr>
-`).join("")}
-</tbody>
-</table>
-</div>
-`:'<div class="empty">No members added.</div>';$("exPaidBy").innerHTML=ms.map(m=>`<option value="${esc(m.id)}">${esc(m.name)}</option>`).join("");$("stayList").innerHTML=stays().map(s=>`<div class="item"><div class="itemMain"><b>${esc(s.name)} <span class="pill">${esc(s.status)}</span></b><small>${esc(s.place||"")} · ${esc(s.checkIn||"")} → ${esc(s.checkOut||"")}</small><small>${esc(s.note||"")}</small></div><div class="right"><b>${money(s.amount)}</b><button class="danger small" data-delete-stay="${esc(s.id)}">Delete</button></div></div>`).join("")||'<div class="empty">No stay details added.</div>';$("planList").innerHTML=[...plans()].sort((a,b)=>a.date.localeCompare(b.date)).map(p=>`<div class="item"><div class="itemMain"><b>${esc(p.place)}</b><small>${esc(p.date||"Date not set")} · ${esc(p.note||"")}</small></div><button class="danger small" data-delete-plan="${esc(p.id)}">Delete</button></div>`).join("")||'<div class="empty">Add places and activities to your itinerary.</div>';
+$("memberList").innerHTML=ms.length
+  ? ms.map((m,i)=>`
+    <tr>
+      <td>${i+1}</td>
+      <td><b>${esc(m.name)}</b></td>
+      <td>${esc(m.contact || "—")}</td>
+      <td>
+        <button
+          class="danger small"
+          data-remove-member="${esc(m.id)}"
+          title="Remove member">
+          Remove
+        </button>
+      </td>
+    </tr>
+  `).join("")
+  : `<tr>
+       <td colspan="4" class="right muted">
+         No members added yet.
+       </td>
+     </tr>`;$("exPaidBy").innerHTML=ms.map(m=>`<option value="${esc(m.id)}">${esc(m.name)}</option>`).join("");$("stayList").innerHTML=stays().map(s=>`<div class="item"><div class="itemMain"><b>${esc(s.name)} <span class="pill">${esc(s.status)}</span></b><small>${esc(s.place||"")} · ${esc(dateOnly(s.checkIn||""))} → ${esc(dateOnly(s.checkOut||""))}</small><small>${esc(s.note||"")}</small></div><div class="right"><b>${money(s.amount)}</b><button class="danger small" data-delete-stay="${esc(s.id)}">Delete</button></div></div>`).join("")||'<div class="empty">No stay details added.</div>';$("planList").innerHTML=[...plans()].sort((a,b)=>a.date.localeCompare(b.date)).map(p=>`<div class="item"><div class="itemMain"><b>${esc(p.place)}</b><small>${esc(p.date?dateOnly(p.date):"Date not set")} · ${esc(p.note||"")}</small></div><button class="danger small" data-delete-plan="${esc(p.id)}">Delete</button></div>`).join("")||'<div class="empty">Add places and activities to your itinerary.</div>';
 }
-function expenseHTML(e,actions){return `<div class="item"><div class="itemMain"><b>${esc(e.category)} · ${esc(e.place||"")}</b><small>${esc(e.date)} · Paid by ${esc(e.paidBy||"—")} · ${esc(e.method||"")} · ${esc(e.type||"Shared")}</small><small>${esc(e.note||"")}</small></div><div class="right"><div class="amount">${money(e.amount)}</div>${actions?`<button class="danger small" data-delete-expense="${esc(e.id)}">Delete</button>`:""}</div></div>`}
+function expenseHTML(e,actions){return `<div class="item"><div class="itemMain"><b>${esc(e.category)} · ${esc(e.place||"")}</b><small>${esc(dateOnly(e.date))} · Paid by ${esc(e.paidBy||"—")} · ${esc(e.method||"")} · ${esc(e.type||"Shared")}</small><small>${esc(e.note||"")}</small></div><div class="right"><div class="amount">${money(e.amount)}</div>${actions?`<button class="danger small" data-delete-expense="${esc(e.id)}">Delete</button>`:""}</div></div>`}
 function tab(name){
   const allowed=["overview","expenses","members","stay","trip"];
   if(!allowed.includes(name))name="overview";
